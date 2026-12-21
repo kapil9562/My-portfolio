@@ -3,16 +3,14 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
-import { HelmetProvider } from 'react-helmet-async'
+import HomePage from './pages/HomePage.jsx';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<App />} />
-        </Routes>
-      </BrowserRouter>
-    </HelmetProvider>
-  </StrictMode>
+  <BrowserRouter>
+    <Routes>
+      <Route element={<App />} >
+        <Route path='/' element={<HomePage />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
 );

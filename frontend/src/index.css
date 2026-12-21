@@ -4,16 +4,9 @@
   cursor: url("/cursor.webp") 0 0, auto;
 }
 
+html,
 body {
-  overflow-x: hidden;
   background: #000;
-  height: 100dvh;
-  scroll-behavior: smooth;
-}
-
-html {
-  overflow-x: hidden;
-  height: 100dvh;
   scroll-behavior: smooth;
 }
 
@@ -31,10 +24,10 @@ html {
 }
 
 canvas {
-  touch-action: none;
+  touch-action: pan-y;
   display: block;
+  pointer-events: none;
 }
-
 
 @keyframes spin-slow {
   from {

@@ -793,10 +793,12 @@ window.addEventListener("mousemove", (e) => {
 window.addEventListener(
     "touchmove",
     (e) => {
-        e.preventDefault();
         const touches = e.targetTouches;
+
         for (let i = 0; i < touches.length; i++) {
             let pointer = pointers[i];
+            if (!pointer) continue;
+
             pointer.moved = pointer.down;
             pointer.dx = (touches[i].pageX - pointer.x) * 10.0;
             pointer.dy = (touches[i].pageY - pointer.y) * 10.0;
@@ -804,7 +806,7 @@ window.addEventListener(
             pointer.y = touches[i].pageY;
         }
     },
-    { passive: false }
+    { passive: true }
 );
 
 window.addEventListener("mousemove", () => {

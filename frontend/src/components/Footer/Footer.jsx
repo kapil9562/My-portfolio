@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 
 const tabs = ["/#home", "/#about", "/#journey", "/#skills", "/#projects"];
 
-const Footer = ({ showContent }) => {
+const Footer = () => {
 
   const icons = [
     { icon: <FaGithub size={28} />, link: "https://github.com/kapil9562" },
@@ -24,8 +24,6 @@ const Footer = ({ showContent }) => {
   const [isActiveSec, setActiveSec] = useState(location?.hash || "#home");
 
   useEffect(() => {
-
-    if (!showContent) return;
 
     const sections = tabs.map((path) =>
       document.getElementById(path.replace("/#", ""))
@@ -47,7 +45,7 @@ const Footer = ({ showContent }) => {
     sections.forEach((sec) => sec && observer.observe(sec));
 
     return () => observer.disconnect();
-  }, [showContent]);
+  }, []);
 
   return (
     <footer className="text-white shadow-2xl flex flex-col justify-center items-center z-40 relative border-t border-[#FFFFFF30]  bg-[url('/footer.webp')]">

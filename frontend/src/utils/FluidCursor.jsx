@@ -2,15 +2,9 @@ import { useEffect } from "react";
 
 export default function FluidCursor() {
   useEffect(() => {
-    const existingScript = document.querySelector(
-      'script[data-fluid-cursor="true"]'
-    );
-
-    // Script already loaded
-    if (existingScript) return;
+    if (document.querySelector('script[data-fluid-cursor="true"]')) return;
 
     const script = document.createElement("script");
-
     script.src = "/fluid.js";
     script.async = true;
     script.dataset.fluidCursor = "true";
@@ -21,7 +15,7 @@ export default function FluidCursor() {
   return (
     <canvas
       id="fluid-canvas"
-      className="fixed inset-0 -z-10 w-full h-full"
+      className="fixed inset-0 z-0 w-full h-full pointer-events-none"
     />
   );
 }
