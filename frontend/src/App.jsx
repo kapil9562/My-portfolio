@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import Footer from './components/Footer/Footer'
 import Header from './components/Header/Header'
 import './index.css'
-const FluidCursor = lazy(() => import('./utils/FluidCursor'));
+const FluidCursor = lazy(() => import('./utils/FluidCursor'))
 import { AnimatePresence } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import ParticleCanvas from './utils/ParticleCanvas'
@@ -16,6 +16,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 
 function App() {
 
+  const [isContactLoaded, setIsContactLoaded] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   const [ready, setReady] = useState(false);
@@ -53,7 +54,10 @@ function App() {
 
   return (
     <>
-      <FluidCursor />
+      <Suspense fallback={null}>
+        <FluidCursor />
+      </Suspense>
+
       <ReactLenis
         options={{
           duration: 1.5,
@@ -67,20 +71,32 @@ function App() {
         <ParticleCanvas />
 
         <div>
-          <Header setIsContactOpen={setIsContactOpen} />
+          <Header
+            setIsContactOpen={(open) => {
+              if (open) setIsContactLoaded(true);
+              setIsContactOpen(open);
+            }}
+          />
 
           <main>
-            <Outlet />
+            <Outlet context={{
+              setIsContactOpen: (open) => {
+                if (open) setIsContactLoaded(true);
+                setIsContactOpen(open);
+              }
+            }} />
           </main>
 
           <Footer />
 
-          <Suspense fallback={null}>
-            <ContactModal
-              isOpen={isContactOpen}
-              onClose={() => setIsContactOpen(false)}
-            />
-          </Suspense>
+          {isContactLoaded && (
+            <Suspense fallback={null}>
+              <ContactModal
+                isOpen={isContactOpen}
+                onClose={() => setIsContactOpen(false)}
+              />
+            </Suspense>
+          )}
 
         </div>
       </ReactLenis>

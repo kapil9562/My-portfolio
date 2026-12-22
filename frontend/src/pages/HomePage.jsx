@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Home from '../components/Home/Home'
-import About from '../components/About/About'
-import Journey from '../components/Journey/Journey'
-import Skills from '../components/Skills/Skills'
-import Projects from '../components/Projects/Projects'
+const About = lazy(() => import("../components/About/About"));
+const Journey = lazy(() => import("../components/Journey/Journey"));
+const Skills = lazy(() => import("../components/Skills/Skills"));
+const Projects = lazy(() => import("../components/Projects/Projects"));
 import ScrollToTop from '../utils/ScrollToTop'
 const Chatbot = lazy(() => import("../modals/Chatbot"));
 import { m, AnimatePresence } from "framer-motion";
@@ -38,23 +38,24 @@ const HomePage = () => {
             <section id="home" className='scroll-mt-21'>
                 <Home />
             </section>
+            
+            <Suspense fallback={null}>
+                <section id="about" className='scroll-mt-21'>
+                    <About />
+                </section>
 
-            <section id="about" className='scroll-mt-21'>
-                <About />
-            </section>
+                <section id="journey" className='scroll-mt-21'>
+                    <Journey />
+                </section>
 
-            <section id="journey" className='scroll-mt-21'>
-                <Journey />
-            </section>
+                <section id="skills" className='scroll-mt-21'>
+                    <Skills />
+                </section>
 
-            <section id="skills" className='scroll-mt-21'>
-                <Skills />
-            </section>
-
-            <section id="projects" className='scroll-mt-21'>
-                <Projects />
-            </section>
-
+                <section id="projects" className='scroll-mt-21'>
+                    <Projects />
+                </section>
+            </Suspense>
 
             {/* Chatbot */}
 

@@ -87,15 +87,23 @@ function Home() {
             </span>
           </m.h2>
 
-          <m.article
-            variants={fadeUp}
-            viewport={{ once: true }}
-            className="text-lg text-gray-400 leading-relaxed w-[90%] xl:w-[75%] transform-gpu font-instrumentSans"
-          >
-            Passionate about creating modern, responsive, and user-friendly
-            applications. I specialize in building scalable web apps, elegant
-            front-end designs, and efficient mobile experiences.
-          </m.article>
+          <div className="text-lg text-gray-400 leading-relaxed w-[90%] xl:w-[75%] font-instrumentSans">
+            <m.article
+              variants={fadeUp}
+              viewport={{ once: true }}
+              className="inline transform-gpu"
+            >
+              Passionate about creating modern, responsive, and user-friendly applications.{" "}
+            </m.article>
+
+            <m.article
+              variants={fadeUp}
+              viewport={{ once: true }}
+              className="inline transform-gpu"
+            >
+              I specialize in building scalable web apps, elegant front-end designs, and efficient mobile experiences.
+            </m.article>
+          </div>
 
           {/* SOCIAL ICONS */}
           <m.div

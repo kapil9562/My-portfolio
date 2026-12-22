@@ -173,10 +173,12 @@ function Projects() {
                     {/* image */}
                     <div className="w-full overflow-hidden rounded-t-2xl">
                       <img
-                        loading={idx === 0 ? "eager" : "lazy"}
-                        fetchPriority={idx === 0 ? "high" : "auto"}
+                        loading="lazy"
+                        fetchPriority='auto'
                         decoding="async"
                         src={project.image}
+                        width="748"
+                        height="374"
                         alt={`${project.title} project preview`}
                         className="h-auto w-full object-cover align-top group-hover:scale-110 transition-transform duration-2000"
                       />

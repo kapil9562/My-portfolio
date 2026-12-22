@@ -2,8 +2,11 @@ import { ReactTyped } from "react-typed";
 import { m } from "framer-motion";
 import { Container } from "/src/animation";
 import { fadeIn, fadeUp } from "../../animation";
+import { useOutletContext } from "react-router-dom";
 
-function About({setIsContactOpen}) {
+function About() {
+
+  const { setIsContactOpen } = useOutletContext();
 
   return (
     <>
@@ -70,7 +73,7 @@ function About({setIsContactOpen}) {
             className="px-4 py-2 font-semibold bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 active:scale-95 cursor-pointer active:bg-transparent transition-[scale] duration-300 border-2 border-[#F83C90] transform-gpu will-change-transform font-instrumentSans"
             variants={fadeUp}
             viewport={{ once: true }}
-            onClick={() => setIsContactOpen(true)}
+            onClick={() => setIsContactOpen?.(true)}
           >
             LET'S TALK
           </m.button>
