@@ -15,8 +15,7 @@ app.set("trust proxy", 1);
 
 // CORS configuration
 const allowedOrigins = [
-    process.env.CLIENT_URL,
-    "http://localhost:4173",
+    process.env.CLIENT_URL
 ].filter(Boolean);
 
 app.use(
