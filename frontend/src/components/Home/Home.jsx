@@ -1,5 +1,5 @@
 import { ReactTyped } from "react-typed";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Container
 } from "/src/animation";
@@ -23,14 +23,14 @@ function Home() {
     <>
       <section id="home" className="flex flex-col md:flex-row pb-5 min-h-[calc(100dvh-84px)]">
         {/* IMAGE */}
-        <motion.div
+        <m.div
           className="flex items-center justify-center w-full md:w-[50%] p-2 transform-gpu"
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
         >
-          <motion.img
+          <m.img
             src="/pfp.webp"
             loading="eager"
             fetchPriority="high"
@@ -44,10 +44,10 @@ function Home() {
               ease: "easeInOut"
             }}
           />
-        </motion.div>
+        </m.div>
 
         {/* TEXT */}
-        <motion.div
+        <m.div
           className="w-full md:w-[50%] p-2 flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-start md:pb-0 pb-10"
           variants={Container}
           initial="hidden"
@@ -57,7 +57,7 @@ function Home() {
           <h1 className="sr-only">
             Kapil Adhikari - Full Stack Developer
           </h1>
-          <motion.h2
+          <m.h2
             className="md:text-5xl text-4xl font-bold text-white transform-gpu font-bricolage"
             variants={fadeUp}
             viewport={{ once: true }}
@@ -66,9 +66,9 @@ function Home() {
             <span className="md:text-6xl text-5xl font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent">
               Kapil
             </span>
-          </motion.h2>
+          </m.h2>
 
-          <motion.h2
+          <m.h2
             className="text-2xl font-bold text-white transform-gpu font-bricolage"
             variants={fadeUp}
             viewport={{ once: true }}
@@ -85,20 +85,20 @@ function Home() {
                 Full Stack Developer and App Developer
               </span>
             </span>
-          </motion.h2>
+          </m.h2>
 
-          <motion.article
-            className="text-lg text-gray-400 leading-relaxed w-[90%] xl:w-[75%] transform-gpu font-instrumentSans"
+          <m.article
             variants={fadeUp}
             viewport={{ once: true }}
+            className="text-lg text-gray-400 leading-relaxed w-[90%] xl:w-[75%] transform-gpu font-instrumentSans"
           >
             Passionate about creating modern, responsive, and user-friendly
             applications. I specialize in building scalable web apps, elegant
             front-end designs, and efficient mobile experiences.
-          </motion.article>
+          </m.article>
 
           {/* SOCIAL ICONS */}
-          <motion.div
+          <m.div
             variants={fadeUp}
             viewport={{ once: true }}
             className="flex space-x-4 transform-gpu"
@@ -120,10 +120,10 @@ function Home() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </m.div>
 
           {/* DOWNLOAD BUTTON */}
-          <motion.a
+          <m.a
             href="/Kapil_Adhikari_Resume.pdf" download
             aria-label="Get Kapil Adhikari Resume"
             title="Get Kapil Adhikari Resume"
@@ -132,14 +132,14 @@ function Home() {
             variants={fadeUp}
             viewport={{ once: true }}
           >
-              <FiDownload />
+            <FiDownload />
 
-              <span className="font-instrumentSans">
-                Download Resume
-              </span>
-          </motion.a>
+            <span className="font-instrumentSans">
+              Download Resume
+            </span>
+          </m.a>
 
-        </motion.div>
+        </m.div>
 
       </section>
     </>

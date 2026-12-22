@@ -1,6 +1,6 @@
-import { FiX, FiTrash2, FiPlus, FiMic, FiArrowUp } from 'react-icons/fi'
+import { FiX, FiTrash2, FiArrowUp } from 'react-icons/fi'
 import { BsStars } from 'react-icons/bs'
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "framer-motion"
 import { useState } from 'react'
 import { chatApi } from '../api/api'
 import { clearMessages, getMessages, saveMessage } from '../services/chatStorage'
@@ -185,7 +185,7 @@ const Chatbot = ({ isOpen, onClose }) => {
     return (
         <AnimatePresence mode="wait">
             {isOpen && (
-                <motion.div
+                <m.div
                     key="chatbot"
                     initial={{ opacity: 0, y: 35, scale: 0.92 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -260,7 +260,7 @@ const Chatbot = ({ isOpen, onClose }) => {
                                         {isLoading && index === messages?.length - 1 && message?.role === "assistant" && (
                                             <div className='flex flex-row items-center gap-1.5'>
                                                 {Array(3).fill(0).map((_, idx) => (
-                                                    <motion.span
+                                                    <m.span
                                                         animate={{
                                                             y: [0, -5, 0, 0],
                                                             opacity: [0.5, 1, 0.5, 0.5],
@@ -294,7 +294,7 @@ const Chatbot = ({ isOpen, onClose }) => {
 
                             <AnimatePresence mode="wait">
                                 {showTopics && (
-                                    <motion.div
+                                    <m.div
                                         initial={{ opacity: 0, y: 10, scale: 0.96 }}
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 10, scale: 0.96 }}
@@ -302,7 +302,7 @@ const Chatbot = ({ isOpen, onClose }) => {
                                     >
 
                                         {!activeCategory ? (
-                                            <motion.div
+                                            <m.div
                                                 key="categories"
                                                 initial={{ opacity: 0 }}
                                                 animate={{ opacity: 1 }}
@@ -322,9 +322,9 @@ const Chatbot = ({ isOpen, onClose }) => {
                                                         {category.title}
                                                     </button>
                                                 ))}
-                                            </motion.div>
+                                            </m.div>
                                         ) : (
-                                            <motion.div
+                                            <m.div
                                                 key="questions"
                                                 initial={{ opacity: 0 }}
                                                 animate={{ opacity: 1 }}
@@ -346,9 +346,9 @@ const Chatbot = ({ isOpen, onClose }) => {
                                                 <button onClick={() => setShowAllQuestions(prev => !prev)} className="text-xs text-pink-600 hover:underline pl-2">
                                                     {showAllQuestions ? "Show Less" : "Show More"}
                                                 </button>
-                                            </motion.div>
+                                            </m.div>
                                         )}
-                                    </motion.div>
+                                    </m.div>
                                 )}
                             </AnimatePresence>
 
@@ -385,7 +385,7 @@ const Chatbot = ({ isOpen, onClose }) => {
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
             )}
         </AnimatePresence>
     )

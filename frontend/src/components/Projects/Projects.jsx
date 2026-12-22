@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Container, fadeIn } from "/src/animation";
 import projects from '/src/data/data.js';
 import { FaRocket } from "react-icons/fa";
@@ -29,7 +29,7 @@ function Projects() {
         {/* Heading Section */}
         <div className='justify-self-center items-center flex flex-col space-y-4 px-10'>
 
-          <motion.span
+          <m.span
             variants={springUp}
             initial="hidden"
             whileInView="show"
@@ -37,8 +37,8 @@ function Projects() {
             className="text-base tracking-wider uppercase bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bricolage"
           >
             my projects
-          </motion.span>
-          <motion.h2
+          </m.span>
+          <m.h2
             className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
             variants={springUp}
             initial="hidden"
@@ -47,9 +47,9 @@ function Projects() {
           >
             <span className="text-[#f1f1f5]">Things I've</span> Built
             <div className="absolute top-full bg-linear-to-r from-pink-500 to-orange-500 h-1 w-15 rounded-r-full rounded-l-full" />
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             className='xl:px-60 text-sm sm:text-[18px] text-center text-[#b3b3b3] font-medium sm:px-10 font-instrumentSans tracking-wide'
             variants={fadeIn}
             initial="hidden"
@@ -57,12 +57,12 @@ function Projects() {
             viewport={{ once: true, amount: 0.4 }}
           >
             I design and build modern, responsive web applications that blend creativity with functionality. My goal is to craft seamless user experiences that are fast, intuitive, and visually engaging across all devices.
-          </motion.p>
+          </m.p>
 
         </div>
 
         {/* Projects Grid */}
-        <motion.div
+        <m.div
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 mt-4
                gap-6 md:gap-8 p-5 justify-items-center lg:px-20 sm:px-10 transform-gpu will-change-transform perspective-1000"
           variants={Container}
@@ -71,7 +71,7 @@ function Projects() {
           {projects.map((project, idx) => {
 
             return (
-              <motion.div
+              <m.div
                 variants={fadeIn}
                 key={project.id}
                 initial="hidden"
@@ -206,11 +206,11 @@ function Projects() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
 
-        </motion.div>
+        </m.div>
 
       </div>
     </>

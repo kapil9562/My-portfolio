@@ -1,12 +1,16 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Footer from './components/Footer/Footer'
 import Header from './components/Header/Header'
 import './index.css'
-import FluidCursor from './utils/FluidCursor'
+const FluidCursor = lazy(() => import('./utils/FluidCursor'));
 import { AnimatePresence } from "framer-motion";
-import { useEffect, useState } from 'react'
 import { ReactLenis } from "lenis/react";
 import ParticleCanvas from './utils/ParticleCanvas'
-import { ContactModal } from './modals/ContectModal'
+const ContactModal = lazy(() =>
+  import("./modals/ContectModal").then(m => ({
+    default: m.ContactModal
+  }))
+);
 import Intro from './utils/Intro'
 import { Outlet, useLocation } from 'react-router-dom'
 
@@ -26,7 +30,7 @@ function App() {
       requestAnimationFrame(() => {
         setTimeout(() => {
           setReady(true);
-        }, 2000);
+        }, 1500);
       });
     };
 
@@ -49,35 +53,38 @@ function App() {
 
   return (
     <>
-    <FluidCursor />
-    <ReactLenis
-      options={{
-        duration: 1.5,
-        smoothWheel: true,
-        anchors: true,
-      }}
-      className='h-dvh overflow-y-auto overflow-x-hidden relative'
-    >
-
       <FluidCursor />
-      <ParticleCanvas />
+      <ReactLenis
+        options={{
+          duration: 1.5,
+          smoothWheel: true,
+          anchors: true,
+        }}
+        className='h-dvh overflow-y-auto overflow-x-hidden relative'
+      >
 
-      <div>
-        <Header setIsContactOpen={setIsContactOpen} />
+        <FluidCursor />
+        <ParticleCanvas />
 
-        <main>
-          <Outlet />
-        </main>
+        <div>
+          <Header setIsContactOpen={setIsContactOpen} />
 
-        <Footer />
+          <main>
+            <Outlet />
+          </main>
 
-        <ContactModal
-          isOpen={isContactOpen}
-          onClose={() => setIsContactOpen(false)}
-        />
-      </div>
-    </ReactLenis>
-</>
+          <Footer />
+
+          <Suspense fallback={null}>
+            <ContactModal
+              isOpen={isContactOpen}
+              onClose={() => setIsContactOpen(false)}
+            />
+          </Suspense>
+
+        </div>
+      </ReactLenis>
+    </>
   )
 }
 

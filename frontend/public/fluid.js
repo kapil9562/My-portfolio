@@ -471,6 +471,13 @@ let curl;
 let pressure;
 initFramebuffers();
 
+const resizeObserver = new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    resizeCanvas(width, height);
+});
+
+resizeObserver.observe(canvas);
+
 const clearProgram = new GLProgram(baseVertexShader, clearShader);
 const displayProgram = new GLProgram(baseVertexShader, displayShader);
 const splatProgram = new GLProgram(baseVertexShader, splatShader);
@@ -614,7 +621,6 @@ let lastTime = Date.now();
 update();
 
 function update() {
-    resizeCanvas();
 
     const dt = Math.min((Date.now() - lastTime) / 1000, 0.016);
     lastTime = Date.now();
@@ -765,15 +771,16 @@ function multipleSplats(amount) {
     }
 }
 
-function resizeCanvas() {
-    if (
-        canvas.width != canvas.clientWidth ||
-        canvas.height != canvas.clientHeight
-    ) {
-        canvas.width = canvas.clientWidth;
-        canvas.height = canvas.clientHeight;
-        initFramebuffers();
-    }
+function resizeCanvas(width, height) {
+    const newWidth = Math.round(width);
+    const newHeight = Math.round(height);
+
+    if (canvas.width === newWidth && canvas.height === newHeight) return;
+
+    canvas.width = newWidth;
+    canvas.height = newHeight;
+
+    initFramebuffers();
 }
 
 window.addEventListener("mousemove", (e) => {

@@ -11,8 +11,8 @@
 
   <!-- Google Analytics -->
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLSFCSDXL6"></script>
 
+  <!-- Google Analytics - Load after the page becomes idle -->
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -21,8 +21,29 @@
     }
 
     gtag("js", new Date());
-    gtag("config", "G-HLSFCSDXL6");
+
+    const loadAnalytics = () => {
+      if (window.analyticsLoaded) return;
+      window.analyticsLoaded = true;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=G-HLSFCSDXL6";
+
+      script.onload = () => {
+        gtag("config", "G-HLSFCSDXL6");
+      };
+
+      document.head.appendChild(script);
+    };
+
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(loadAnalytics, { timeout: 3000 });
+    } else {
+      setTimeout(loadAnalytics, 2000);
+    }
   </script>
+
 
   <!-- Primary SEO -->
 
@@ -76,6 +97,8 @@
   <meta property="og:url" content="https://kapil-adhikari.onrender.com/" />
 
   <meta property="og:image" content="https://kapil-adhikari.onrender.com/portfolio.webp" />
+  <meta property="og:image:alt" content="Kapil Adhikari - Full Stack Developer Portfolio" />
+
 
   <meta property="og:site_name" content="Kapil Adhikari" />
 
@@ -88,7 +111,7 @@
   <meta name="twitter:description" content="Portfolio website of Kapil Adhikari - Full Stack Developer." />
 
   <meta name="twitter:image" content="https://kapil-adhikari.onrender.com/portfolio.webp" />
-
+  <meta name="twitter:image:alt" content="Kapil Adhikari - Full Stack Developer Portfolio" />
   <!-- Structured Data: Website -->
 
   <script type="application/ld+json">

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion } from "framer-motion";
-import { fadeInUp, Container } from "/src/animation";
+import { m } from "framer-motion";
+import { fadeInRight, logoTransition } from '../../animation';
+
 
 const tabs = ["/#home", "/#about", "/#journey", "/#skills", "/#projects"];
 
@@ -41,9 +42,9 @@ function Header({ setIsContactOpen }) {
     <header className='sticky w-full z-40 top-0'>
       <nav className='flex-row flex justify-between h-15 md:h-21 px-5 lg:px-20 xl:px-50 py-2 sm:py-2 items-center bg-black/30  backdrop-blur-md'>
         <Link to="/#home">
-          <motion.img
+          <m.img
             layoutId='logo'
-            transition={{ duration: 0.5 }}
+            transition={logoTransition}
             src="/KA.webp"
             loading="eager"
             fetchPriority="high"
@@ -53,32 +54,33 @@ function Header({ setIsContactOpen }) {
           />
         </Link>
 
-        <div className='p-1 md:flex flex-row sm:gap-5 md:gap-10 text-base font-medium justify-center items-center hidden'>
-          <motion.div
-            variants={Container}
+        <m.div
+          initial="hidden"
+          animate="show"
+          variants={fadeInRight}
+          className='p-1 md:flex flex-row sm:gap-5 md:gap-10 text-base font-medium justify-center items-center hidden'
+        >
+          <div
             initial="hidden"
             animate="show"
             className="flex gap-6"
           >
             {tabs.map((path, index) => (
-              <motion.div key={index} variants={fadeInUp}>
+              <div key={index}>
                 <a
                   href={path}
                   className={`relative inline-block font-instrumentSans tracking-wide capitalize text-[#F5EBFA] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:transition-all after:duration-500 ${isActiveSec === path.replace("/", "") ? "text-orange-500 after:w-full" : "after:w-0 hover:text-orange-500 hover:after:w-full"}`}
                 >
                   {path.replace("/#", "")}
                 </a>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
-          <motion.div className='transform-gpu px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 will-change-transform
-            border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50'
-            variants={fadeInUp}
-            initial="hidden"
-            animate="show">
+          </div>
+          <div className='transform-gpu px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 will-change-transform
+            border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50'>
             <button title='Contact me' aria-label='Talk with me' onClick={() => setIsContactOpen(true)} className='cursor-pointer font-instrumentSans tracking-wide text-sm'>LET'S TALK</button>
-          </motion.div>
-        </div>
+          </div>
+        </m.div>
         <button aria-label='menu' title='menu' className='hover:bg-[#6D430030] h-12 w-12
              rounded-full cursor-pointer md:hidden flex justify-center items-center' onClick={() => setIsOpen(!isOpen)}>
           <div className='h-8 w-10 flex p-1.5 flex-col justify-between items-center'>

@@ -1,13 +1,10 @@
-import React from 'react';
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
     Container,
     springUp,
     slideInRight,
     slideInLeft
 } from "/src/animation";
-import Pointer from '../../assets/pointer.json';
-import Lottie from 'lottie-react';
 
 // 1. Define your data here
 const timelineData = [
@@ -51,7 +48,7 @@ const Journey = () => {
             <div className="flex flex-col justify-center items-center w-full">
 
                 {/* Header */}
-                <motion.span
+                <m.span
                     variants={springUp}
                     initial="hidden"
                     whileInView="show"
@@ -59,8 +56,8 @@ const Journey = () => {
                     className="text-base tracking-wider uppercase bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bricolage"
                 >
                     my journey
-                </motion.span>
-                <motion.h3
+                </m.span>
+                <m.h3
                     className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 decoration-2 font-bricolage relative gap-2 mt-2 mb-16"
                     variants={springUp}
                     initial="hidden"
@@ -69,7 +66,7 @@ const Journey = () => {
                 >
                     <span className="text-[#f1f1f5]">The</span> Timeline
                     <div className="absolute top-full bg-linear-to-r from-pink-500 to-orange-500 h-1 w-15 rounded-r-full rounded-l-full" />
-                </motion.h3>
+                </m.h3>
 
                 {/* Timeline Container */}
                 <div className="relative mx-auto w-full">
@@ -81,7 +78,7 @@ const Journey = () => {
                         const isEven = index % 2 === 0;
 
                         return (
-                            <motion.div
+                            <m.div
                                 key={item.id}
                                 className={`will-change-transform transform-gpu relative w-full mb-12 flex items-center flex-row  ${isEven ? 'sm:flex-row-reverse' : 'sm:flex-row'}`}
                                 variants={Container}
@@ -99,12 +96,18 @@ const Journey = () => {
                                     </div>
                                     :
                                     <div className="absolute sm:left-1/2 left-10 transform -translate-x-1/2 flex items-center justify-center z-10">
-                                        <Lottie animationData={Pointer} loop={true} className='h-15 w-15' />
+                                        <div className="pointer-animation">
+                                            <svg viewBox="0 0 80 80" aria-hidden="true">
+                                                <circle className="pointer-pulse pulse-one" cx="40" cy="40" r="38" />
+                                                <circle className="pointer-pulse pulse-two" cx="40" cy="40" r="38" />
+                                                <circle className="pointer-core" cx="40" cy="40" r="13" />
+                                            </svg>
+                                        </div>
                                     </div>
                                 }
 
                                 {/* The Content Card */}
-                                <motion.div
+                                <m.div
                                     className="ml-5 w-full sm:w-1/2 pl-10 sm:px-10 will-change-transform transform-gpu"
                                     variants={isMd ? isEven ? slideInLeft : slideInRight : slideInRight}
                                     viewport={{ once: true, amount: 0.4 }}
@@ -128,8 +131,8 @@ const Journey = () => {
                                             {item.description}
                                         </p>
                                     </div>
-                                </motion.div>
-                            </motion.div>
+                                </m.div>
+                            </m.div>
                         );
                     })}
                 </div>

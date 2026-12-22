@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useId } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Container, fadeIn, springUp } from "/src/animation";
 
 
@@ -188,7 +188,7 @@ export default function Skills() {
       {/* HEADER */}
       <div className="flex flex-col items-center space-y-4">
 
-        <motion.span
+        <m.span
           variants={springUp}
           initial="hidden"
           whileInView="show"
@@ -196,8 +196,8 @@ export default function Skills() {
           className="text-base tracking-wider uppercase bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bricolage"
         >
           technical skills
-        </motion.span>
-        <motion.h4
+        </m.span>
+        <m.h4
           className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
           variants={springUp}
           initial="hidden"
@@ -206,9 +206,9 @@ export default function Skills() {
         >
           <span className="text-[#f1f1f5]">My</span> Toolkit
           <div className="absolute top-full bg-linear-to-r from-pink-500 to-orange-500 h-1 w-15 rounded-r-full rounded-l-full" />
-        </motion.h4>
+        </m.h4>
 
-        <motion.p
+        <m.p
           className="xl:px-60 text-center text-sm sm:text-[18px] text-[#b3b3b3] tracking-wide px-10 transform-gpu will-change-transform font-instrumentSans font-medium"
           variants={fadeIn}
           initial="hidden"
@@ -216,7 +216,7 @@ export default function Skills() {
           viewport={{ once: true }}
         >
           Technologies I use to build responsive, performant, and user-friendly products.
-        </motion.p>
+        </m.p>
 
       </div>
 
@@ -229,7 +229,7 @@ export default function Skills() {
             const rowItems = logosArray.slice(index, index + count);
 
             return (
-              <motion.div
+              <m.div
                 key={rowIndex}
                 className="flex justify-center md:gap-15 gap-5 transform-gpu will-change-transform"
                 variants={Container}
@@ -238,7 +238,7 @@ export default function Skills() {
                 viewport={{ once: true, amount: 0.4 }}
               >
                 {rowItems.map(([name, url], idx) => (
-                  <motion.div
+                  <m.div
                     className="flex flex-col justify-center items-center transform-gpu will-change-transform hover:scale-110 transition-all duration-300"
                     variants={fadeIn}
                     viewport={{ once: true, amount: 0.4 }}
@@ -250,9 +250,9 @@ export default function Skills() {
                       className="sm:w-14 sm:h-14 h-10 w-10 object-contain"
                     />
                     <span className="text-gray-400 text-[10px] sm:text-sm font-instrumentSans">{name}</span>
-                  </motion.div>
+                  </m.div>
                 ))}
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
@@ -261,7 +261,7 @@ export default function Skills() {
       {/* PROFESSIONAL SKILLS */}
       <div className="py-10 text-center lg:px-20 space-y-10">
 
-        <motion.span
+        <m.span
           variants={springUp}
           initial="hidden"
           whileInView="show"
@@ -269,8 +269,8 @@ export default function Skills() {
           className="text-base tracking-wider uppercase bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bricolage"
         >
           professional skills
-        </motion.span>
-        <motion.h4
+        </m.span>
+        <m.h4
           className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
           variants={springUp}
           initial="hidden"
@@ -279,7 +279,7 @@ export default function Skills() {
         >
           <span className="text-[#f1f1f5]">Soft</span> Skills
           <div className="absolute top-full bg-linear-to-r from-pink-500 to-orange-500 h-1 w-15 rounded-r-full rounded-l-full" />
-        </motion.h4>
+        </m.h4>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
           {skills.map((skill, idx) => (
