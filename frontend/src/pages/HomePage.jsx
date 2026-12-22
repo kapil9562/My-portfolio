@@ -35,27 +35,33 @@ const HomePage = () => {
 
     return (
         <div>
-            <section id="home" className='scroll-mt-21'>
+            <section id="home" className="scroll-mt-21">
                 <Home />
             </section>
-            
-            <Suspense fallback={null}>
-                <section id="about" className='scroll-mt-21'>
+
+            <section id="about" className="scroll-mt-21">
+                <Suspense fallback={null}>
                     <About />
-                </section>
+                </Suspense>
+            </section>
 
-                <section id="journey" className='scroll-mt-21'>
+            <section id="journey" className="scroll-mt-21">
+                <Suspense fallback={null}>
                     <Journey />
-                </section>
+                </Suspense>
+            </section>
 
-                <section id="skills" className='scroll-mt-21'>
+            <section id="skills" className="scroll-mt-21">
+                <Suspense fallback={null}>
                     <Skills />
-                </section>
+                </Suspense>
+            </section>
 
-                <section id="projects" className='scroll-mt-21'>
+            <section id="projects" className="scroll-mt-21">
+                <Suspense fallback={null}>
                     <Projects />
-                </section>
-            </Suspense>
+                </Suspense>
+            </section>
 
             {/* Chatbot */}
 
