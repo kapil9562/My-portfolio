@@ -24,7 +24,7 @@ function Home() {
       <section id="home" className="flex flex-col md:flex-row pb-5 min-h-[calc(100dvh-84px)]">
         {/* IMAGE */}
         <m.div
-          className="flex items-center justify-center w-full md:w-[50%] p-2 transform-gpu"
+          className="flex items-center justify-center w-full md:w-[50%] p-2 "
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
@@ -36,7 +36,7 @@ function Home() {
             fetchPriority="high"
             decoding="async"
             alt="Kapil Adhikari Full Stack Developer"
-            className="object-contain w-90 md:w-110 lg:w-[70%] transform-gpu"
+            className="object-contain w-90 md:w-110 lg:w-[70%] "
             animate={{ y: [0, -15, 0] }}
             transition={{
               duration: 3,
@@ -58,7 +58,7 @@ function Home() {
             Kapil Adhikari - Full Stack Developer
           </h1>
           <m.h2
-            className="md:text-5xl text-4xl font-bold text-white transform-gpu font-bricolage"
+            className="md:text-5xl text-4xl font-bold text-white  font-bricolage"
             variants={fadeUp}
             viewport={{ once: true }}
           >
@@ -69,12 +69,12 @@ function Home() {
           </m.h2>
 
           <m.h2
-            className="text-2xl font-bold text-white transform-gpu font-bricolage"
+            className="text-2xl font-bold text-white  font-bricolage"
             variants={fadeUp}
             viewport={{ once: true }}
           >
             I'm{" "}
-            <span className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bold transform-gpu">
+            <span className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bold ">
               <ReactTyped
                 strings={["a Full Stack Developer", "an App Developer"]}
                 typeSpeed={150}
@@ -109,20 +109,19 @@ function Home() {
           <m.div
             variants={fadeUp}
             viewport={{ once: true }}
-            className="flex space-x-4 transform-gpu"
+            className="flex space-x-4"
           >
             {icons.map((item, idx) => (
               <div
                 key={idx}
                 onClick={() => handleClick(item.link)}
-                className="transform-gpu"
               >
                 <div
                   className="h-12 w-12 rounded-full border-2 border-[#FC5464]
                   flex items-center justify-center text-[#FC5464]
                   hover:bg-[#FC5464] hover:text-white hover:-translate-y-1
                   transition-all duration-300 ease-in-out cursor-pointer
-                  active:text-white active:scale-95 active:bg-[#FC5464]"
+                  active:text-white active:scale-95 active:bg-[#FC5464] will-change-transform"
                 >
                   {item?.icon}
                 </div>
@@ -135,8 +134,8 @@ function Home() {
             href="/Kapil_Adhikari_Resume.pdf" download
             aria-label="Get Kapil Adhikari Resume"
             title="Get Kapil Adhikari Resume"
-            className="transform-gpu px-4 py-2 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 will-change-transform
-            border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50"
+            className=" px-4 py-2 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 
+            border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50 will-change-transform"
             variants={fadeUp}
             viewport={{ once: true }}
           >

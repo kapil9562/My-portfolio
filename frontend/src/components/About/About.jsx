@@ -14,7 +14,7 @@ function About() {
 
         {/* LEFT SIDE */}
         <m.div
-          className="w-full md:w-[50%] p-2 flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-start transform-gpu will-change-transform"
+          className="w-full md:w-[50%] p-2 flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-start"
           variants={Container}
           initial="hidden"
           whileInView="show"
@@ -22,7 +22,7 @@ function About() {
         >
 
           <m.h2
-            className="md:text-6xl text-5xl font-bricolage font-bold text-white transform-gpu will-change-transform"
+            className="md:text-6xl text-5xl font-bricolage font-bold text-white"
             variants={fadeUp}
             viewport={{ once: true }}
           >
@@ -33,7 +33,7 @@ function About() {
           </m.h2>
 
           <m.h3
-            className="md:text-4xl text-3xl font-bricolage font-bold text-white transform-gpu will-change-transform"
+            className="md:text-4xl text-3xl font-bricolage font-bold text-white"
             variants={fadeUp}
             viewport={{ once: true }}
           >
@@ -44,7 +44,7 @@ function About() {
           </m.h3>
 
           <m.span
-            className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent md:text-2xl text-xl font-bold transform-gpu will-change-transform font-bricolage"
+            className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent md:text-2xl text-xl font-bold font-bricolage"
             variants={fadeUp}
             viewport={{ once: true }}
           >
@@ -57,7 +57,7 @@ function About() {
           </m.span>
 
           <m.article
-            className="text-lg text-gray-400 font-instrumentSans text-center md:text-start leading-relaxed w-[90%] transform-gpu will-change-transform"
+            className="text-lg text-gray-400 font-instrumentSans text-center md:text-start leading-relaxed w-[90%]"
             variants={fadeUp}
             viewport={{ once: true }}
           >
@@ -70,7 +70,7 @@ function About() {
           <m.button
             aria-label="Contact Kapil Adhikari"
             title="Contact Kapil Adhikari"
-            className="px-4 py-2 font-semibold bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 active:scale-95 cursor-pointer active:bg-transparent transition-[scale] duration-300 border-2 border-[#F83C90] transform-gpu will-change-transform font-instrumentSans"
+            className="px-4 py-2 font-semibold bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 active:scale-95 cursor-pointer active:bg-transparent transition-[scale] duration-300 border-2 border-[#F83C90] will-change-transform font-instrumentSans"
             variants={fadeUp}
             viewport={{ once: true }}
             onClick={() => setIsContactOpen?.(true)}
@@ -82,7 +82,7 @@ function About() {
 
         {/* RIGHT SIDE */}
         <m.div
-          className="flex items-center justify-center w-full md:w-[50%] md:justify-start p-2 max-w-3xl transform-gpu will-change-transform"
+          className="flex items-center justify-center w-full md:w-[50%] md:justify-start p-2 max-w-3xl"
           variants={fadeIn}
           initial="hidden"
           whileInView="show"

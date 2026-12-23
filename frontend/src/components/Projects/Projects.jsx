@@ -10,6 +10,7 @@ import { springUp } from '../../animation';
 function Projects() {
 
   const [rotate, setRotate] = useState({});
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
   const openProject = (link) => {
     window.open(link, "_blank", "noopener,noreferrer");
@@ -24,7 +25,7 @@ function Projects() {
 
   return (
     <>
-      <div className='transform-gpu md:px-5 xl:px-20 py-15'>
+      <div className='md:px-5 xl:px-20 py-15'>
 
         {/* Heading Section */}
         <div className='justify-self-center items-center flex flex-col space-y-4 px-10'>
@@ -39,7 +40,7 @@ function Projects() {
             my projects
           </m.span>
           <m.h2
-            className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
+            className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
             variants={springUp}
             initial="hidden"
             whileInView="show"
@@ -63,17 +64,16 @@ function Projects() {
 
         {/* Projects Grid */}
         <m.div
-          className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 mt-4
-               gap-6 md:gap-8 p-5 justify-items-center lg:px-20 sm:px-10 transform-gpu will-change-transform perspective-1000"
+          className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 mt-4 gap-6 md:gap-8 p-5 justify-items-center lg:px-20 sm:px-10 perspective-1000"
           variants={Container}
         >
 
-          {projects.map((project, idx) => {
+          {projects?.slice(0, showAllProjects ? undefined : 3)?.map((project, idx) => {
 
             return (
               <m.div
                 variants={fadeIn}
-                key={project.id}
+                key={project?.id || idx}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.4 }}
@@ -213,6 +213,13 @@ function Projects() {
           })}
 
         </m.div>
+
+        <button
+          onClick={() => setShowAllProjects(!showAllProjects)}
+          className='font-bold hover:underline font-instrumentSans bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent lg:px-20 sm:px-10 px-5'
+        >
+          {showAllProjects? "Show Less" : "Show All"}
+        </button>
 
       </div>
     </>

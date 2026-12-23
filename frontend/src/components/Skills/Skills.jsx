@@ -6,18 +6,18 @@ import { Container, fadeIn, springUp } from "/src/animation";
 const rows = [5, 4, 2, 1];
 
 const logos = {
-  HTML: "https://img.icons8.com/?size=100&id=20909&format=png&color=000000",
-  CSS: "https://img.icons8.com/?size=100&id=21278&format=png&color=000000",
-  Tailwind: "https://img.icons8.com/?size=100&id=4PiNHtUJVbLs&format=png&color=000000",
-  JavaScript: "/javascript.webp",
-  "React JS": "https://img.icons8.com/?size=100&id=asWSSTBrDlTW&format=png&color=000000",
-  "React Native": "https://img.icons8.com/?size=100&id=t4YbEbA834uH&format=png&color=000000",
-  "Node JS": "/nodeJS.webp",
-  "Express JS": "https://logowik.com/content/uploads/images/express-js1720895488.logowik.com.webp",
-  "Mongo DB": "https://d2lgmzy8vjj79z.cloudfront.net/mongodb.svg",
-  SQL: "https://img.icons8.com/?size=100&id=UFXRpPFebwa2&format=png&color=000000",
-  Git: "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png",
-  "GitHub": "/github.webp"
+  HTML: "/skills/html.png",
+  CSS: "/skills/css.png",
+  Tailwind: "/skills/tailwind.png",
+  JavaScript: "/skills/javascript.webp",
+  "React JS": "/skills/react.png",
+  "React Native": "/skills/reactnative.png",
+  "Node JS": "/skills/nodeJS.webp",
+  "Express JS": "/skills/express.webp",
+  "Mongo DB": "/skills/mongodb.svg",
+  SQL: "/skills/sql.png",
+  Git: "/skills/git.png",
+  "GitHub": "/skills/github.webp"
 };
 
 const skills = [
@@ -198,7 +198,7 @@ export default function Skills() {
           technical skills
         </m.span>
         <m.h4
-          className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
+          className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
           variants={springUp}
           initial="hidden"
           whileInView="show"
@@ -209,7 +209,7 @@ export default function Skills() {
         </m.h4>
 
         <m.p
-          className="xl:px-60 text-center text-sm sm:text-[18px] text-[#b3b3b3] tracking-wide px-10 transform-gpu will-change-transform font-instrumentSans font-medium"
+          className="xl:px-60 text-center text-sm sm:text-[18px] text-[#b3b3b3] tracking-wide px-10 font-instrumentSans font-medium"
           variants={fadeIn}
           initial="hidden"
           whileInView="show"
@@ -231,7 +231,7 @@ export default function Skills() {
             return (
               <m.div
                 key={rowIndex}
-                className="flex justify-center md:gap-15 gap-5 transform-gpu will-change-transform"
+                className="flex justify-center md:gap-15 gap-5"
                 variants={Container}
                 initial="hidden"
                 whileInView="show"
@@ -239,7 +239,7 @@ export default function Skills() {
               >
                 {rowItems.map(([name, url], idx) => (
                   <m.div
-                    className="flex flex-col justify-center items-center transform-gpu will-change-transform hover:scale-110 transition-all duration-300"
+                    className="flex flex-col justify-center items-center hover:scale-110 transition-all duration-300"
                     variants={fadeIn}
                     viewport={{ once: true, amount: 0.4 }}
                     key={idx}
@@ -271,7 +271,7 @@ export default function Skills() {
           professional skills
         </m.span>
         <m.h4
-          className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
+          className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
           variants={springUp}
           initial="hidden"
           whileInView="show"

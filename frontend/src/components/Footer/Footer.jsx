@@ -93,14 +93,13 @@ const Footer = () => {
                   <div
                     key={idx}
                     onClick={() => handleClick(item.link)}
-                    className="transform-gpu"
                   >
                     <div
                       className="h-12 w-12 rounded-full border-2 border-[#FC5464]
                                   flex items-center justify-center text-[#FFFFFF]
                                   hover:bg-[#FC5464] hover:text-white hover:-translate-y-1
                                   transition-all duration-300 ease-in-out cursor-pointer
-                                  active:text-white active:scale-95 active:bg-[#FC5464]"
+                                  active:text-white active:scale-95 active:bg-[#FC5464] will-change-transform"
                     >
                       {item.icon}
                     </div>

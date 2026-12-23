@@ -8,6 +8,13 @@ html,
 body {
   background: #000;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
 ::-webkit-scrollbar {

@@ -31,12 +31,12 @@ export const Container = {
 };
 
 export const slideInLeft = {
-    hidden: { x: -200, opacity: 0, filter: "blur(8px)" },
+    hidden: { x: -100, opacity: 0, filter: "blur(8px)" },
     show: { x: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0.6, ease: "easeOut" } },
 };
 
 export const slideInRight = {
-    hidden: { x: 200, opacity: 0, filter: "blur(8px)" },
+    hidden: { x: 100, opacity: 0, filter: "blur(8px)" },
     show: { x: 0, opacity: 1, filter: "blur(0px)", transition: { duration: 0.6, ease: "easeOut" } },
 };
 

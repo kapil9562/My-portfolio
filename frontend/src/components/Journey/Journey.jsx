@@ -58,7 +58,7 @@ const Journey = () => {
                     my journey
                 </m.span>
                 <m.h3
-                    className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent transform-gpu will-change-transform pb-2 decoration-2 font-bricolage relative gap-2 mt-2 mb-16"
+                    className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 decoration-2 font-bricolage relative gap-2 mt-2 mb-16"
                     variants={springUp}
                     initial="hidden"
                     whileInView="show"
@@ -80,7 +80,7 @@ const Journey = () => {
                         return (
                             <m.div
                                 key={item.id}
-                                className={`will-change-transform transform-gpu relative w-full mb-12 flex items-center flex-row  ${isEven ? 'sm:flex-row-reverse' : 'sm:flex-row'}`}
+                                className={`relative w-full mb-12 flex items-center flex-row  ${isEven ? 'sm:flex-row-reverse' : 'sm:flex-row'}`}
                                 variants={Container}
                                 initial="hidden"
                                 whileInView="show"
@@ -108,7 +108,7 @@ const Journey = () => {
 
                                 {/* The Content Card */}
                                 <m.div
-                                    className="ml-5 w-full sm:w-1/2 pl-10 sm:px-10 will-change-transform transform-gpu"
+                                    className="ml-5 w-full sm:w-1/2 pl-10 sm:px-10"
                                     variants={isMd ? isEven ? slideInLeft : slideInRight : slideInRight}
                                     viewport={{ once: true, amount: 0.4 }}
                                 >

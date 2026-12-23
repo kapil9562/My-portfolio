@@ -50,7 +50,7 @@ function Header({ setIsContactOpen }) {
             fetchPriority="high"
             decoding="async"
             alt="logo"
-            className="object-contain h-13 w-13 will-change-transform transform-gpu z-999"
+            className="object-contain h-13 w-13 z-999"
           />
         </Link>
 
@@ -76,9 +76,15 @@ function Header({ setIsContactOpen }) {
               </div>
             ))}
           </div>
-          <div className='transform-gpu px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 will-change-transform
-            border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50'>
-            <button title='Contact me' aria-label='Talk with me' onClick={() => setIsContactOpen(true)} className='cursor-pointer font-instrumentSans tracking-wide text-sm'>LET'S TALK</button>
+          <div className='px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50 will-change-transform'>
+            <button
+              title='Contact me'
+              aria-label='Talk with me'
+              onClick={() => setIsContactOpen(true)}
+              className='cursor-pointer font-instrumentSans tracking-wide text-sm'
+            >
+              LET'S TALK
+            </button>
           </div>
         </m.div>
         <button aria-label='menu' title='menu' className='hover:bg-[#6D430030] h-12 w-12

@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import Footer from './components/Footer/Footer'
+const Footer = lazy(() => import('./components/Footer/Footer'))
 import Header from './components/Header/Header'
 import './index.css'
-const FluidCursor = lazy(() => import('./utils/FluidCursor'))
 import { AnimatePresence } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import ParticleCanvas from './utils/ParticleCanvas'
@@ -44,62 +43,56 @@ function App() {
     return () => window.removeEventListener("load", onLoad);
   }, []);
 
-  if (!ready && location?.pathname === "/") {
-    return (
-      <AnimatePresence>
-        <Intro />
-      </AnimatePresence>
-    )
-  }
-
   return (
     <>
-      <Suspense fallback={null}>
-        <FluidCursor />
-      </Suspense>
+      {(!ready && location?.pathname === "/") ? (
+        <AnimatePresence>
+          <Intro />
+        </AnimatePresence>
+      ) : (
+        <ReactLenis
+          options={{
+            duration: 1.5,
+            smoothWheel: true,
+            anchors: true,
+            smoothTouch: false,
+            autoRaf: true,
+          }}
+          className='h-dvh overflow-y-auto overflow-x-hidden relative'
+        >
+          <ParticleCanvas />
 
-      <ReactLenis
-        options={{
-          duration: 1.5,
-          smoothWheel: true,
-          anchors: true,
-        }}
-        className='h-dvh overflow-y-auto overflow-x-hidden relative'
-      >
-
-        <FluidCursor />
-        <ParticleCanvas />
-
-        <div>
-          <Header
-            setIsContactOpen={(open) => {
-              if (open) setIsContactLoaded(true);
-              setIsContactOpen(open);
-            }}
-          />
-
-          <main>
-            <Outlet context={{
-              setIsContactOpen: (open) => {
+          <div>
+            <Header
+              setIsContactOpen={(open) => {
                 if (open) setIsContactLoaded(true);
                 setIsContactOpen(open);
-              }
-            }} />
-          </main>
+              }}
+            />
 
-          <Footer />
+            <main>
+              <Outlet context={{
+                setIsContactOpen: (open) => {
+                  if (open) setIsContactLoaded(true);
+                  setIsContactOpen(open);
+                }
+              }} />
+            </main>
 
-          {isContactLoaded && (
-            <Suspense fallback={null}>
-              <ContactModal
-                isOpen={isContactOpen}
-                onClose={() => setIsContactOpen(false)}
-              />
-            </Suspense>
-          )}
+            <Footer />
 
-        </div>
-      </ReactLenis>
+            {isContactLoaded && (
+              <Suspense fallback={null}>
+                <ContactModal
+                  isOpen={isContactOpen}
+                  onClose={() => setIsContactOpen(false)}
+                />
+              </Suspense>
+            )}
+
+          </div>
+        </ReactLenis>
+      )}
     </>
   )
 }
