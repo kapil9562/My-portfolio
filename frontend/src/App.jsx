@@ -12,6 +12,7 @@ const ContactModal = lazy(() =>
 );
 import Intro from './utils/Intro'
 import { Outlet, useLocation } from 'react-router-dom'
+import FluidCursor from './utils/FluidCursor';
 
 function App() {
 
@@ -60,9 +61,12 @@ function App() {
           }}
           className='h-dvh overflow-y-auto overflow-x-hidden relative'
         >
-          <ParticleCanvas />
+          <div className="fixed inset-0 z-0 pointer-events-none">
+            <ParticleCanvas />
+            <FluidCursor />
+          </div>
 
-          <div>
+          <div className='relative z-10'>
             <Header
               setIsContactOpen={(open) => {
                 if (open) setIsContactLoaded(true);
