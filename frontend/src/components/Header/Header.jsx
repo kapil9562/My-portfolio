@@ -1,115 +1,168 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { m } from "framer-motion";
-import { fadeInRight, logoTransition } from '../../animation';
-import { useActiveSectionContext } from '../../context/context';
 
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { m } from "framer-motion";
+import { logoTransition } from "../../animation";
+import { useActiveSectionContext } from "../../context/context";
 
 const tabs = ["/#home", "/#about", "/#journey", "/#skills", "/#projects"];
 
+const menuVariants = {
+    closed: {
+        opacity: 0,
+        scale: 0.96,
+        y: -8,
+        transition: { duration: 0.18, ease: "easeOut" },
+    },
+    open: {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        transition: { duration: 0.22, ease: "easeOut" },
+    },
+};
+
 function Header({ setIsContactOpen }) {
+    const [isOpen, setIsOpen] = useState(false);
+    const activeSection = useActiveSectionContext();
 
-  const [isOpen, setIsOpen] = useState(false);
+    const handleContact = () => {
+        setIsOpen(false);
+        setIsContactOpen(true);
+    };
 
-  const activeSection = useActiveSectionContext();
+    const isActive = (path) => activeSection === path.replace("/", "");
 
-  return (
-    <header className='sticky w-full z-40 top-0'>
-      <nav className='flex-row flex justify-between h-15 md:h-21 px-5 lg:px-20 xl:px-40 py-2 sm:py-2 items-center bg-black/30  backdrop-blur-md'>
-        <Link to="/#home">
-          <m.img
-            layoutId='logo'
-            transition={logoTransition}
-            src="/KA.webp"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            alt="logo"
-            className="object-contain h-13 w-13 z-999"
-          />
-        </Link>
+    return (
+        <header className="sticky top-0 z-40 w-full">
+            <nav className="flex h-15 md:h-21 items-center justify-between px-5 py-2 lg:px-20 xl:px-40 bg-black/30 backdrop-blur-sm">
 
-        <m.div
-          initial="hidden"
-          animate="show"
-          variants={fadeInRight}
-          className='p-1 md:flex flex-row sm:gap-5 md:gap-10 text-base font-medium justify-center items-center hidden'
-        >
-          <div
-            initial="hidden"
-            animate="show"
-            className="flex gap-6"
-          >
-            {tabs.map((path, index) => (
-              <div key={index}>
-                <a
-                  href={path}
-                  className={`relative inline-block font-instrumentSans tracking-wide capitalize text-[#F5EBFA] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:transition-all after:duration-500 ${activeSection === path.replace("/", "") ? "text-orange-500 after:w-full" : "after:w-0 hover:text-orange-500 hover:after:w-full"}`}
+                {/* Logo */}
+                <Link to="/#home" aria-label="Go to home">
+                    <m.img
+                        layoutId="logo"
+                        transition={logoTransition}
+                        src="/KA.webp"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        alt="Kapil Adhikari logo"
+                        className="h-13 w-13 object-contain"
+                    />
+                </Link>
+
+                {/* Desktop navigation */}
+                <div className="hidden md:flex items-center gap-10 text-base font-medium">
+
+                    <div className="flex gap-6">
+                        {tabs.map((path) => (
+                            <a
+                                key={path}
+                                href={path}
+                                className={`relative inline-block font-instrumentSans tracking-wide capitalize text-[#F5EBFA]
+                                    after:absolute after:bottom-0 after:left-0 after:h-0.5
+                                    after:bg-orange-500 after:transition-[width] after:duration-300
+                                    ${isActive(path)
+                                        ? "text-orange-500 after:w-full"
+                                        : "after:w-0 hover:text-orange-500 hover:after:w-full"
+                                    }`}
+                            >
+                                {path.replace("/#", "")}
+                            </a>
+                        ))}
+                    </div>
+
+                    <button
+                        type="button"
+                        title="Contact me"
+                        aria-label="Talk with me"
+                        onClick={handleContact}
+                        className="rounded-lg border-2 border-[#F83C90]
+                            bg-linear-to-r from-pink-500 to-orange-500
+                            px-3 py-1.5 text-sm text-white font-instrumentSans
+                            transition-transform duration-200
+                            hover:scale-[1.02] active:scale-95"
+                    >
+                        LET'S TALK
+                    </button>
+                </div>
+
+                {/* Mobile menu button */}
+                <button
+                    type="button"
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isOpen}
+                    aria-controls="mobile-menu"
+                    title="Menu"
+                    className="flex h-12 w-12 items-center justify-center rounded-full
+                        hover:bg-[#6D430030] md:hidden"
+                    onClick={() => setIsOpen((prev) => !prev)}
                 >
-                  {path.replace("/#", "")}
-                </a>
-              </div>
-            ))}
-          </div>
-          <div className='px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50 will-change-transform'>
+                    <div className="flex h-8 w-10 flex-col justify-between p-1.5">
+                        <span className={`h-0.5 w-full border-t-2 border-orange-300
+                            transition-transform duration-200
+                            ${isOpen ? "translate-y-2.25 rotate-45" : ""}`}
+                        />
 
-            {/* large screen */}
-            <button
-              title='Contact me'
-              aria-label='Talk with me'
-              onClick={() => setIsContactOpen(true)}
-              className='cursor-pointer font-instrumentSans tracking-wide text-sm'
+                        <span className={`h-0.5 w-full border-t-2 border-orange-300
+                            transition-opacity duration-150
+                            ${isOpen ? "opacity-0" : ""}`}
+                        />
+
+                        <span className={`h-0.5 w-full border-t-2 border-orange-300
+                            transition-transform duration-200
+                            ${isOpen ? "-translate-y-2.25 -rotate-45" : ""}`}
+                        />
+                    </div>
+                </button>
+            </nav>
+
+            {/* Mobile dropdown */}
+            <m.ul
+                id="mobile-menu"
+                initial="closed"
+                animate={isOpen ? "open" : "closed"}
+                variants={menuVariants}
+                aria-hidden={!isOpen}
+                style={{ pointerEvents: isOpen ? "auto" : "none" }}
+                className="absolute right-5 top-15 z-50 flex w-50 origin-top-right
+                    flex-col items-start justify-center rounded-xl
+                    border border-gray-700 bg-black/50 backdrop-blur-sm text-white
+                    shadow-md shadow-gray-800 md:hidden font-instrumentSans"
             >
-              LET'S TALK
-            </button>
-          </div>
-        </m.div>
-        <button aria-label='menu' title='menu' className='hover:bg-[#6D430030] h-12 w-12
-             rounded-full cursor-pointer md:hidden flex justify-center items-center' onClick={() => setIsOpen(!isOpen)}>
-          <div className='h-8 w-10 flex p-1.5 flex-col justify-between items-center'>
-            <span
-              className={`h-0.5 w-full border-t-2 border-orange-300 transition-all duration-400 ${isOpen ? "rotate-45 translate-y-[9.2px]" : ""
-                }`}
-            ></span>
+                {tabs.map((path) => (
+                    <li
+                        key={path}
+                        className="w-full border-b border-gray-700"
+                    >
+                        <a
+                            href={path}
+                            onClick={() => setIsOpen(false)}
+                            tabIndex={isOpen ? 0 : -1}
+                            className={`block w-full px-4 py-2 font-medium
+                                ${isActive(path)
+                                    ? "text-orange-400"
+                                    : "hover:text-orange-500"
+                                }`}
+                        >
+                            {path.replace("/#", "").toUpperCase()}
+                        </a>
+                    </li>
+                ))}
 
-            <span
-              className={`h-0.5 w-full border-t-2 border-orange-300 transition-all duration-300 ${isOpen ? "opacity-0" : ""
-                }`}
-            ></span>
-
-            <span
-              className={`h-0.5 w-full border-t-2 border-orange-300 transition-all duration-400 ${isOpen ? "-rotate-45 translate-y-[-9.2px]" : ""
-                }`}
-            ></span>
-          </div>
-        </button>
-      </nav>
-
-      <ul className={`rounded-xl absolute right-5 top-15 border border-gray-700 justify-center items-start text-[16px] flex-col text-white shadow-gray-800 shadow-md z-99 bg-black/50 backdrop-blur-lg w-50 md:hidden flex ${isOpen ? "opacity-100 scale-100 visible" : "opacity-0 scale-60 invisible"} transition-all origin-top-right duration-500 font-instrumentSans tracking-wide`}>
-        {tabs.map((path, index) => (
-          <div className='w-full  active:bg-black/60 transition-colors duration-150 rounded-xl' key={index}>
-            <li className="w-full cursor-pointer border-b border-b-gray-700">
-              <a
-                href={path}
-                onClick={() => setIsOpen(false)}
-                className={
-                  `block h-full w-full font-medium py-2 px-4 ${activeSection === path.replace("/", "") ? 'text-orange-400' : 'hover:text-orange-500'}`
-                }
-              >
-                {path.replace("/#", "").toUpperCase()}
-              </a>
-            </li>
-          </div>
-
-        ))}
-        <div className='w-full px-4  active:bg-black/60 transition-colors duration-150 rounded-xl'>
-          <button title='Contact me' aria-label='Talk with Me' onClick={() => setIsContactOpen(true)} className='w-full h-full text-start font-semibold cursor-pointer pt-2 pb-2 py-1 hover:text-orange-500'>
-            LET'S TALK
-          </button>
-        </div>
-      </ul>
-    </header>
-  )
+                <li className="w-full px-4 py-2">
+                    <button
+                        type="button"
+                        onClick={handleContact}
+                        tabIndex={isOpen ? 0 : -1}
+                        className="w-full text-left font-semibold hover:text-orange-500"
+                    >
+                        LET'S TALK
+                    </button>
+                </li>
+            </m.ul>
+        </header>
+    );
 }
 
-export default Header
+export default Header;
