@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FiDownload } from "react-icons/fi";
-import { useLocation } from "react-router-dom";
+import { useActiveSectionContext } from "../../context/context";
 
 const tabs = ["/#home", "/#about", "/#journey", "/#skills", "/#projects"];
 
@@ -19,38 +19,12 @@ const Footer = () => {
     }, 300);
   };
 
-  const location = useLocation();
-
-  const [isActiveSec, setActiveSec] = useState(location?.hash || "#home");
-
-  useEffect(() => {
-
-    const sections = tabs.map((path) =>
-      document.getElementById(path.replace("/#", ""))
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            setActiveSec(`#${id}`);
-            window.history.replaceState(null, "", `/#${id}`);
-          }
-        });
-      },
-      { threshold: 0.3, rootMargin: "-80px 0px -40% 0px" }
-    );
-
-    sections.forEach((sec) => sec && observer.observe(sec));
-
-    return () => observer.disconnect();
-  }, []);
+  const activeSection = useActiveSectionContext();
 
   return (
     <footer className="text-white shadow-2xl flex flex-col justify-center items-center z-40 relative border-t border-[#FFFFFF30]  bg-[url('/footer.webp')]">
-      <div className="relative z-40 backdrop-blur-2xl pb-10 w-full">
-        <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-10 sm:text-left py-10 px-5 md:px-20">
+      <div className="relative z-40 backdrop-blur-2xl pb-10 w-full px-5 lg:px-20 xl:px-40">
+        <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-10 sm:text-left py-10">
 
           {/* Contact Info */}
           <div className="font-bold">
@@ -72,7 +46,7 @@ const Footer = () => {
                     <a
                       href={path}
                       className={
-                        `${isActiveSec === path.replace("/", "") ? 'underline underline-offset-4 text-orange-500' : 'relative inline-block after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:w-0 after:transition-all after:duration-500 hover:after:w-full hover:text-orange-500'} text-[#F5EBFA] font-instrumentSans font-medium tracking-wide`
+                        `${activeSection === path.replace("/", "") ? 'underline underline-offset-4 text-orange-500' : 'relative inline-block after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:w-0 after:transition-all after:duration-500 hover:after:w-full hover:text-orange-500'} text-[#F5EBFA] font-instrumentSans font-medium tracking-wide`
                       }
                     >
                       {path.replace("/#", "")}

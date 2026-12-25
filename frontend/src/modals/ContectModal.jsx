@@ -58,7 +58,7 @@ export const ContactModal = ({ isOpen, onClose }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-800 flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6 backdrop-blur-[2px]" onMouseDown={(e) => { if (e.target === e.currentTarget && !loading) onClose(); }}>
+        <div data-lenis-prevent className="fixed inset-0 z-800 flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-6 backdrop-blur-[2px]" onMouseDown={(e) => { if (e.target === e.currentTarget && !loading) onClose(); }}>
             <div role="dialog" aria-modal="true" aria-labelledby="contact-title" className="relative my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f] shadow-[0_0_70px_rgba(255,45,120,0.14)]">
                 {/* Gradient top border */}
                 <div className="h-1 w-full bg-linear-to-r from-pink-500 via-rose-500 to-orange-500" />

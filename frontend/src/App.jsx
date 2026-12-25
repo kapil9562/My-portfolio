@@ -4,7 +4,6 @@ import Header from './components/Header/Header'
 import './index.css'
 import { AnimatePresence } from "framer-motion";
 import { ReactLenis } from "lenis/react";
-import ParticleCanvas from './utils/ParticleCanvas'
 const ContactModal = lazy(() =>
   import("./modals/ContectModal").then(m => ({
     default: m.ContactModal
@@ -12,7 +11,6 @@ const ContactModal = lazy(() =>
 );
 import Intro from './utils/Intro'
 import { Outlet, useLocation } from 'react-router-dom'
-import FluidCursor from './utils/FluidCursor';
 
 function App() {
 
@@ -61,10 +59,6 @@ function App() {
           }}
           className='h-dvh overflow-y-auto overflow-x-hidden relative'
         >
-          <div className="fixed inset-0 z-0 pointer-events-none">
-            <ParticleCanvas />
-            <FluidCursor />
-          </div>
 
           <div className='relative z-10'>
             <Header

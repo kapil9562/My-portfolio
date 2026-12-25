@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useId } from "react";
 import { m } from "framer-motion";
-import { Container, fadeIn, springUp } from "/src/animation";
-
+import { container, fadeIn, springUp } from "../../animation";
 
 const rows = [5, 4, 2, 1];
 
@@ -172,7 +171,7 @@ const SegmentedCircle = ({ percent, label, sc, ec }) => {
 
 
 
-export default function Skills() {
+const Skills = () => {
 
   const logosArray = Object.entries(logos);
   let index = 0;
@@ -183,9 +182,13 @@ export default function Skills() {
   }, []);
 
   return (
-    <div className="sm:px-10 sm:space-y-10 py-15">
+    <section
+      id="skills"
+      aria-label="Technical and Professional skills"
+      className="flex flex-col py-15 px-5 lg:px-20 xl:px-40 scroll-mt-21"
+    >
 
-      {/* HEADER */}
+      {/* TECHNICAL SKILLS */}
       <div className="flex flex-col items-center space-y-4">
 
         <m.span
@@ -218,12 +221,8 @@ export default function Skills() {
           Technologies I use to build responsive, performant, and user-friendly products.
         </m.p>
 
-      </div>
-
-      {/* LOGOS */}
-      <div className="xl:px-20 pt-10 sm:pt-0">
-
-        <div className="flex flex-col items-center gap-6 w-full">
+        {/* LOGOS */}
+        <div className="flex flex-col items-center gap-6 w-full mt-5">
           {rows.map((count, rowIndex) => {
             const index = rowIndexes[rowIndex];
             const rowItems = logosArray.slice(index, index + count);
@@ -232,7 +231,7 @@ export default function Skills() {
               <m.div
                 key={rowIndex}
                 className="flex justify-center md:gap-15 gap-5"
-                variants={Container}
+                variants={container}
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true, amount: 0.4 }}
@@ -259,7 +258,7 @@ export default function Skills() {
       </div>
 
       {/* PROFESSIONAL SKILLS */}
-      <div className="py-10 text-center lg:px-20 space-y-10">
+      <div className="text-center space-y-10 mt-20">
 
         <m.span
           variants={springUp}
@@ -270,6 +269,7 @@ export default function Skills() {
         >
           professional skills
         </m.span>
+
         <m.h4
           className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 underline-offset-4 decoration-2 font-bricolage relative gap-2 mt-2"
           variants={springUp}
@@ -289,6 +289,8 @@ export default function Skills() {
 
       </div>
 
-    </div>
+    </section>
   );
 }
+
+export default Skills;

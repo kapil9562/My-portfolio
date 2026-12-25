@@ -1,10 +1,10 @@
 import { m } from "framer-motion";
 import {
-    Container,
     springUp,
     slideInRight,
     slideInLeft
 } from "/src/animation";
+import { container } from "../../animation";
 
 // 1. Define your data here
 const timelineData = [
@@ -43,7 +43,7 @@ const Journey = () => {
         <section
             id="journey"
             aria-label="Education and career journey"
-            className="flex flex-col md:flex-row py-15"
+            className="flex flex-col md:flex-row py-15 px-5 lg:px-20 xl:px-40 scroll-mt-21"
         >
             <div className="flex flex-col justify-center items-center w-full">
 
@@ -57,6 +57,7 @@ const Journey = () => {
                 >
                     my journey
                 </m.span>
+                
                 <m.h3
                     className="md:text-6xl sm:text-4xl text-3xl w-full flex justify-center items-center font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent pb-2 decoration-2 font-bricolage relative gap-2 mt-2 mb-16"
                     variants={springUp}
@@ -81,7 +82,7 @@ const Journey = () => {
                             <m.div
                                 key={item.id}
                                 className={`relative w-full mb-12 flex items-center flex-row  ${isEven ? 'sm:flex-row-reverse' : 'sm:flex-row'}`}
-                                variants={Container}
+                                variants={container}
                                 initial="hidden"
                                 whileInView="show"
                                 viewport={{ once: true, amount: 0.4 }}
@@ -108,11 +109,11 @@ const Journey = () => {
 
                                 {/* The Content Card */}
                                 <m.div
-                                    className="ml-5 w-full sm:w-1/2 pl-10 sm:px-10"
+                                    className={`w-full sm:w-1/2 pl-15 ${isEven? "sm:pl-0 pr-5" : "sm:pl-5"}`}
                                     variants={isMd ? isEven ? slideInLeft : slideInRight : slideInRight}
                                     viewport={{ once: true, amount: 0.4 }}
                                 >
-                                    <div className={`sm:p-6 pl-6 pr-2 rounded-lg flex flex-col justify-center ${isEven ? "sm:items-end" : "sm:items-start"} w-full`}>
+                                    <div className={`sm:p-6 sm:pl-0 pl-6 pr-2 rounded-lg flex flex-col justify-center ${isEven ? "sm:items-end" : "sm:items-start sm:pl-6"} w-full`}>
 
                                         {/* Date Badge */}
                                         <span className="inline-block font-normal tracking-wider text-[#ffffff80]  uppercase rounded-full mb-1 font-instrumentSans">

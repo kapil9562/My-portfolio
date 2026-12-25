@@ -1,7 +1,6 @@
 import { ReactTyped } from "react-typed";
 import { m } from "framer-motion";
-import { Container } from "/src/animation";
-import { fadeIn, fadeUp } from "../../animation";
+import { container, fadeIn, fadeUp } from "../../animation";
 import { useOutletContext } from "react-router-dom";
 
 function About() {
@@ -9,113 +8,115 @@ function About() {
   const { setIsContactOpen } = useOutletContext();
 
   return (
-    <>
-      <section id="about" className="flex flex-col md:flex-row px-5 lg:px-20 xl:px-40 min-h-[calc(100dvh-84px)] py-15">
+    <section
+      aria-label="About me section"
+      id="about"
+      className="flex flex-col md:flex-row min-h-[calc(100dvh-84px)] py-15 px-5 lg:px-20 xl:px-40 scroll-mt-21"
+    >
 
-        {/* LEFT SIDE */}
-        <m.div
-          className="w-full md:w-[50%] p-2 flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-start"
-          variants={Container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
+      {/* LEFT SIDE */}
+      <m.div
+        className="w-full md:w-[50%] flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-start"
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.4 }}
+      >
+
+        <m.h2
+          className="md:text-6xl text-5xl font-bricolage font-bold text-white"
+          variants={fadeUp}
+          viewport={{ once: true }}
         >
+          ABOUT{" "}
+          <span className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bold">
+            Me
+          </span>
+        </m.h2>
 
-          <m.h2
-            className="md:text-6xl text-5xl font-bricolage font-bold text-white"
-            variants={fadeUp}
-            viewport={{ once: true }}
-          >
-            ABOUT{" "}
-            <span className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bold">
-              Me
-            </span>
-          </m.h2>
-
-          <m.h3
-            className="md:text-4xl text-3xl font-bricolage font-bold text-white"
-            variants={fadeUp}
-            viewport={{ once: true }}
-          >
-            Hello! I'm{" "}
-            <span className="font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent">
-              Kapil,
-            </span>
-          </m.h3>
-
-          <m.span
-            className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent md:text-2xl text-xl font-bold font-bricolage"
-            variants={fadeUp}
-            viewport={{ once: true }}
-          >
-            <ReactTyped
-              strings={["a Full Stack Developer", "an App Developer"]}
-              typeSpeed={150}
-              backSpeed={100}
-              loop
-            />
-          </m.span>
-
-          <m.article
-            className="text-lg text-gray-400 font-instrumentSans text-center md:text-start leading-relaxed w-[90%]"
-            variants={fadeUp}
-            viewport={{ once: true }}
-          >
-            I am a Full Stack Developer specializing in
-            React.js, Node.js, Express.js, MongoDB, and modern web technologies.
-            I build fast, responsive, and user-friendly web applications
-            with a strong focus on performance, clean UI, and smooth user experiences.
-          </m.article>
-
-          <m.button
-            aria-label="Contact Kapil Adhikari"
-            title="Contact Kapil Adhikari"
-            className="px-4 py-2 font-semibold bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 active:scale-95 cursor-pointer active:bg-transparent transition-[scale] duration-300 border-2 border-[#F83C90] will-change-transform font-instrumentSans"
-            variants={fadeUp}
-            viewport={{ once: true }}
-            onClick={() => setIsContactOpen?.(true)}
-          >
-            LET'S TALK
-          </m.button>
-
-        </m.div>
-
-        {/* RIGHT SIDE */}
-        <m.div
-          className="flex items-center justify-center w-full md:w-[50%] md:justify-start p-2 max-w-3xl"
-          variants={fadeIn}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
+        <m.h3
+          className="md:text-4xl text-3xl font-bricolage font-bold text-white"
+          variants={fadeUp}
+          viewport={{ once: true }}
         >
+          Hello! I'm{" "}
+          <span className="font-bold bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent">
+            Kapil,
+          </span>
+        </m.h3>
 
-          <div className="relative bg-cover bg-center h-fit rounded-4xl">
+        <m.span
+          className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent md:text-2xl text-xl font-bold font-bricolage"
+          variants={fadeUp}
+          viewport={{ once: true }}
+        >
+          <ReactTyped
+            strings={["a Full Stack Developer", "an App Developer"]}
+            typeSpeed={150}
+            backSpeed={100}
+            loop
+          />
+        </m.span>
 
-            {/* Liquid glass card */}
-            <div
-              className="aboutCard w-full rounded-4xl text-white/80 via-white/20 to-white/10 shadow-inner shadow-white/10 font-medium space-y-4 px-10 py-6"
+        <m.article
+          className="text-lg text-gray-400 font-instrumentSans text-center md:text-start leading-relaxed w-[90%]"
+          variants={fadeUp}
+          viewport={{ once: true }}
+        >
+          I am a Full Stack Developer specializing in
+          React.js, Node.js, Express.js, MongoDB, and modern web technologies.
+          I build fast, responsive, and user-friendly web applications
+          with a strong focus on performance, clean UI, and smooth user experiences.
+        </m.article>
 
-            >
-              <div className="aboutCard_border"></div>
-              <ul className="space-y-4 list-disc list-inside font-instrumentSans tracking-wider">
-                <li>
-                  I am from Uttarakhand, India. I'm currently pursuing a Bachelor's
-                  in Computer Application (BCA) and will graduate in 2027.
-                </li>
-                <li>
-                  I'm a passionate Web Developer. I specialize in creating smooth, interactive, and user-friendly experiences using modern technologies, with a strong focus on performance and clean design.
-                </li>
-                <li>
-                  My goal is to combine creativity and frontend engineering to craft digital products that not only look great but feel seamless and intuitive to use.
-                </li>
-              </ul>
-            </div>
+        <m.button
+          aria-label="Contact Kapil Adhikari"
+          title="Contact Kapil Adhikari"
+          className="px-4 py-2 font-semibold bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 active:scale-95 cursor-pointer active:bg-transparent transition-[scale] duration-300 border-2 border-[#F83C90] will-change-transform font-instrumentSans"
+          variants={fadeUp}
+          viewport={{ once: true }}
+          onClick={() => setIsContactOpen?.(true)}
+        >
+          LET'S TALK
+        </m.button>
+
+      </m.div>
+
+      {/* RIGHT SIDE */}
+      <m.div
+        className="flex items-center justify-center w-full md:w-[50%] md:justify-start p-2 max-w-3xl mt-5 md:mt-0"
+        variants={fadeIn}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.4 }}
+      >
+
+        <div className="relative bg-cover bg-center h-fit rounded-4xl">
+
+          {/* Liquid glass card */}
+          <div
+            className="aboutCard w-full rounded-4xl text-white/80 via-white/20 to-white/10 shadow-inner shadow-white/10 font-medium space-y-4 px-10 py-6"
+
+          >
+            <div className="aboutCard_border"></div>
+            <ul className="space-y-4 list-disc list-inside font-instrumentSans tracking-wider">
+              <li>
+                I am from Uttarakhand, India. I'm currently pursuing a Bachelor's
+                in Computer Application (BCA) and will graduate in 2027.
+              </li>
+              <li>
+                I'm a passionate Web Developer. I specialize in creating smooth, interactive, and user-friendly experiences using modern technologies, with a strong focus on performance and clean design.
+              </li>
+              <li>
+                My goal is to combine creativity and frontend engineering to craft digital products that not only look great but feel seamless and intuitive to use.
+              </li>
+            </ul>
           </div>
+        </div>
 
-        </m.div>
+      </m.div>
 
-      </section>
-    </>
+    </section>
   );
 }
 

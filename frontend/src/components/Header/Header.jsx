@@ -2,45 +2,20 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { m } from "framer-motion";
 import { fadeInRight, logoTransition } from '../../animation';
+import { useActiveSectionContext } from '../../context/context';
 
 
 const tabs = ["/#home", "/#about", "/#journey", "/#skills", "/#projects"];
 
 function Header({ setIsContactOpen }) {
 
-  const location = useLocation();
-
   const [isOpen, setIsOpen] = useState(false);
 
-  const [isActiveSec, setActiveSec] = useState(location?.hash || "#home");
-
-  useEffect(() => {
-
-    const sections = tabs.map((path) =>
-      document.getElementById(path.replace("/#", ""))
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            setActiveSec(`#${id}`);
-            window.history.replaceState(null, "", `/#${id}`);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: "-100px 0px -20% 0px" }
-    );
-
-    sections.forEach((sec) => sec && observer.observe(sec));
-
-    return () => observer.disconnect();
-  }, []);
+  const activeSection = useActiveSectionContext();
 
   return (
     <header className='sticky w-full z-40 top-0'>
-      <nav className='flex-row flex justify-between h-15 md:h-21 px-5 lg:px-20 xl:px-50 py-2 sm:py-2 items-center bg-black/30  backdrop-blur-md'>
+      <nav className='flex-row flex justify-between h-15 md:h-21 px-5 lg:px-20 xl:px-40 py-2 sm:py-2 items-center bg-black/30  backdrop-blur-md'>
         <Link to="/#home">
           <m.img
             layoutId='logo'
@@ -69,14 +44,16 @@ function Header({ setIsContactOpen }) {
               <div key={index}>
                 <a
                   href={path}
-                  className={`relative inline-block font-instrumentSans tracking-wide capitalize text-[#F5EBFA] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:transition-all after:duration-500 ${isActiveSec === path.replace("/", "") ? "text-orange-500 after:w-full" : "after:w-0 hover:text-orange-500 hover:after:w-full"}`}
+                  className={`relative inline-block font-instrumentSans tracking-wide capitalize text-[#F5EBFA] after:absolute after:left-0 after:bottom-0 after:h-0.5 after:bg-orange-500 after:transition-all after:duration-500 ${activeSection === path.replace("/", "") ? "text-orange-500 after:w-full" : "after:w-0 hover:text-orange-500 hover:after:w-full"}`}
                 >
                   {path.replace("/#", "")}
                 </a>
               </div>
             ))}
           </div>
-          <div className='px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50 will-change-transform'>
+          <div className='px-3 py-1.5 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-lg flex items-center gap-2 cursor-pointer transition-[scale] duration-300 active:scale-95 border-2 border-[#F83C90] shadow-xl shadow-[#6D4300]/50 will-change-transform'>
+
+            {/* large screen */}
             <button
               title='Contact me'
               aria-label='Talk with me'
@@ -116,7 +93,7 @@ function Header({ setIsContactOpen }) {
                 href={path}
                 onClick={() => setIsOpen(false)}
                 className={
-                  `block h-full w-full font-medium py-2 px-4 ${isActiveSec === path.replace("/", "") ? 'text-orange-400' : 'hover:text-orange-500'}`
+                  `block h-full w-full font-medium py-2 px-4 ${activeSection === path.replace("/", "") ? 'text-orange-400' : 'hover:text-orange-500'}`
                 }
               >
                 {path.replace("/#", "").toUpperCase()}
